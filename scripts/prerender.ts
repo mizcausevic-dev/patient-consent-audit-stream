@@ -72,6 +72,11 @@ for (const [file, html] of Object.entries(pages)) {
 for (const [file, data] of Object.entries(api)) {
   writeFileSync(join(OUT, file), `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
+writeFileSync(join(OUT, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://consent.kineticgain.com/sitemap.xml\n");
+writeFileSync(
+  join(OUT, "sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://consent.kineticgain.com/</loc></url>\n</urlset>\n'
+);
 // Disable Jekyll so files are served verbatim.
 writeFileSync(join(OUT, ".nojekyll"), "");
 
