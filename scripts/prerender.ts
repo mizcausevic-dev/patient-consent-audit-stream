@@ -82,6 +82,7 @@ writeFileSync(
 );
 // Disable Jekyll so files are served verbatim.
 writeFileSync(join(OUT, ".nojekyll"), "");
+copyFileSync(join("assets", "og.png"), join(OUT, "og.png"));
 
 // Carry the custom-domain CNAME into the published artifact, if present.
 const cnameSrc = join(process.cwd(), "CNAME");
