@@ -29,27 +29,28 @@ const KG_COMPAT_CSS = `main{position:relative;z-index:2}.shell{max-width:var(--m
 
 const KG_THEME_JS = `(function(){var key='kg-theme';var saved=null;try{saved=localStorage.getItem(key)}catch(e){}var t=saved||'dark';document.documentElement.setAttribute('data-theme',t);document.addEventListener('DOMContentLoaded',function(){var btn=document.getElementById('themeBtn');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme');var n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem(key,n)}catch(e){}})}var m=document.getElementById('menuBtn');if(m){m.addEventListener('click',function(){var nl=document.querySelector('.nav-links');if(nl){nl.classList.toggle('open')}})}if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}})})();`;
 
-function layout(title: string, body: string) {
+function layout(title: string, body: string, file = "", description = "TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite.") {
+  const url = `https://consent.kineticgain.com/${file}`;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${title}</title>
-  <meta name="description" content="TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta name="description" content="${description}" />
   <meta name="theme-color" content="#0D0F12" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <link rel="canonical" href="https://consent.kineticgain.com/" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <link rel="canonical" href="${url}" />
   <link rel="icon" type="image/svg+xml" href="${KG_FAVICON_DATA_URI}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kinetic Gain" />
   <meta property="og:title" content="${title}" />
-  <meta property="og:url" content="https://consent.kineticgain.com/" />
-  <meta property="og:description" content="TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:description" content="${description}" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${title}" />
-  <meta name="twitter:description" content="TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta name="twitter:description" content="${description}" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://consent.kineticgain.com/#service","name":"Kinetic Gain: TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows","url":"https://consent.kineticgain.com/","areaServed":"United States","description":"TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite."},{"@type":"WebSite","@id":"https://consent.kineticgain.com/#website","url":"https://consent.kineticgain.com/","name":"TypeScript control plane for patient-consent intake, policy version tracking, audit-safe event streams, and revocation-aware escalation across healthcare workflows","publisher":{"@type":"Organization","name":"Kinetic Gain LLC"}}]}</script>
   <style>${KG_STYLE01_CSS}${KG_COMPAT_CSS}</style>
 </head>
@@ -231,7 +232,7 @@ export function renderOverview() {
           )
           .join("")}
       </div>
-      <div class="footer-note">The buyer value is not generic compliance posture. It is knowing which consent version governs the workflow, whether revocations propagated, and where the audit trail still breaks.</div>
+      <div class="footer-note">The point is not generic compliance posture. It is knowing which consent version governs the workflow, whether revocations propagated, and where the audit trail still breaks.</div>
     </div>`
   );
 }
@@ -256,7 +257,9 @@ export function renderConsentLane() {
             .join("")}
         </tbody>
       </table>
-    </div>`
+    </div>`,
+    "consent-lane.html",
+    "Demo consent queue: each record with its policy version, owner, risk level and the next action needed to keep consent state audit-safe."
   );
 }
 
@@ -293,7 +296,9 @@ export function renderAuditStream() {
             .join("")}
         </div>
       </div>
-    </div>`
+    </div>`,
+    "audit-stream.html",
+    "Demo audit stream: consent events mapped to policy versions, target evidence, owners, readiness and the blockers that remain."
   );
 }
 
@@ -309,10 +314,12 @@ export function renderRevocationPosture() {
     <div class="card-grid" style="margin-top: 22px;">
       ${revocationPosture()
         .map(
-          (packet) => `<div class="card section"><div class="eyebrow">${packet.packetId}</div><h3>${packet.program}</h3><div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;"><div class="stat"><label>Completeness</label><strong style="font-size: 30px;">${packet.completenessScore}%</strong><span>${packet.audience}</span></div><div class="stat"><label>Status</label><strong style="font-size: 30px;"><span class="tag ${readinessClass(packet.status)}">${packet.status}</span></strong><span>${packet.blocker}</span></div></div><div class="footer-note">${packet.dueInDays} days to deadline · ${packet.decisionNote}</div></div>`
+          (packet) => `<div class="card section"><div class="eyebrow">${packet.packetId}</div><h3>${packet.program}</h3><div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;"><div class="stat"><label>Completeness</label><strong style="font-size: 30px;">${packet.completenessScore}%</strong><span>${packet.audience}</span></div><div class="stat"><label>Status</label><strong style="font-size: 30px;"><span class="tag ${readinessClass(packet.status)}">${packet.status}</span></strong><span>${packet.blocker}</span></div></div><div class="footer-note">${packet.dueInDays} ${packet.dueInDays === 1 ? "day" : "days"} to deadline · ${packet.decisionNote}</div></div>`
         )
         .join("")}
-    </div>`
+    </div>`,
+    "revocation-posture.html",
+    "Demo revocation packets: completeness score, audience, status, blocker and days to deadline for each program."
   );
 }
 
@@ -322,11 +329,13 @@ export function renderVerification() {
     `${topbar("/verification")}
     <div class="card section">
       <div class="eyebrow">Verification</div>
-      <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">What this repo proves about consent, revocation, and audit systems.</h1>
+      <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">What this demo shows about consent, revocation, and audit systems.</h1>
       <div class="list">
         ${verification().map((item) => `<div class="item"><strong>${item}</strong></div>`).join("")}
       </div>
-    </div>`
+    </div>`,
+    "verification.html",
+    "What this demo shows about consent risk, policy versioning, audit events and downstream resets after revocation."
   );
 }
 
@@ -337,8 +346,10 @@ export function renderDocs() {
     <div class="card section">
       <div class="eyebrow">Docs</div>
       <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">A control plane for consent state, revocation routing, and audit-safe downstream proof.</h1>
-      <p>This repo models the operating layer between consent capture and audit execution: policy versions, event routing, revocation blockers, downstream resets, and operator-safe handoffs.</p>
+      <p>This demo models the operating layer between consent capture and audit execution: policy versions, event routing, revocation blockers, downstream resets, and operator-safe handoffs.</p>
       <div class="footer-note">Routes: <code>/</code> · <code>/consent-lane</code> · <code>/audit-stream</code> · <code>/revocation-posture</code> · <code>/verification</code> · <code>/docs</code></div>
-    </div>`
+    </div>`,
+    "docs.html",
+    "Routes and operating model of the consent audit demo: policy versions, event routing, revocation blockers, downstream resets and handoffs."
   );
 }
