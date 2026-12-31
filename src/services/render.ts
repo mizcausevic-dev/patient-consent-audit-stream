@@ -354,7 +354,7 @@ export function renderDocs() {
       <div class="eyebrow">Docs</div>
       <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">A control plane for consent state, revocation routing, and audit-safe downstream proof.</h1>
       <p>This demo models the operating layer between consent capture and audit execution: policy versions, event routing, revocation blockers, downstream resets, and operator-safe handoffs.</p>
-      <div class="footer-note">Routes: <code>/</code> · <code>/consent-lane</code> · <code>/audit-stream</code> · <code>/revocation-posture</code> · <code>/verification</code> · <code>/docs</code></div>
+      <div class="footer-note">Routes: <code>/</code> · <code>/consent-lane.html</code> · <code>/audit-stream.html</code> · <code>/revocation-posture.html</code> · <code>/verification.html</code> · <code>/docs.html</code></div>
     </div>`,
     "docs.html",
     "Routes and operating model of the consent audit demo: policy versions, event routing, revocation blockers, downstream resets and handoffs."
